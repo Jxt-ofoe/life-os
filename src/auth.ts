@@ -43,7 +43,10 @@ declare module "next-auth" {
   }
 }
 
+const authSecret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || "dev-secret-change-me";
+
 export const { handlers, auth, signIn, signOut, unstable_update } = NextAuth({
+  secret: authSecret,
   ...authConfig,
 
   providers: [
