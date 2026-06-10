@@ -61,6 +61,7 @@ export const authConfig: NextAuthConfig = {
     // Expose JWT fields on the client-side session object
     async session({ session, token }) {
       session.user = {
+        ...session.user,
         id: token.id as string,
         username: token.username as string,
         onboardingComplete: token.onboardingComplete as boolean,

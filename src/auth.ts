@@ -33,9 +33,7 @@ declare module "next-auth" {
     tracksAcademics: boolean;
     tracksGym: boolean;
   }
-}
 
-declare module "next-auth/jwt" {
   interface JWT {
     id: string;
     username: string;
